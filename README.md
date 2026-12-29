@@ -1,4 +1,4 @@
-# FlipPlay — Full-Stack Web App & REST API (Modul 4–6)
+# FlipPlay — Full-Stack Web App & REST API (Modul 1–6)
 
 FlipPlay adalah platform hiburan digital berbasis web untuk katalog streaming dan bacaan digital (**Anime**, **Drama**, **Manga**, dan **Light Novel**). Proyek ini mengintegrasikan REST API Laravel (autentikasi JWT, role-based access `user` & `creator`, Creator Studio CRUD, upload thumbnail, CORS) dengan frontend JavaScript murni berbasis `fetch` dan Vite.
 
