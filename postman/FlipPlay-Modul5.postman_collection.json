@@ -1,0 +1,391 @@
+{
+  "info": {
+    "name": "FlipPlay Modul 5",
+    "_postman_id": "f2d8d8c1-5f4d-4b7e-9a2d-7d7a2c8c1001",
+    "description": "Collection Demo Modul 5 FlipPlay (JWT, Role, Creator Studio, Upload, CORS).",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "auth": {
+    "type": "bearer",
+    "bearer": [
+      {
+        "key": "token",
+        "value": "{{token}}",
+        "type": "string"
+      }
+    ]
+  },
+  "variable": [
+    { "key": "base_url", "value": "http://127.0.0.1:8000" }
+  ],
+  "item": [
+    {
+      "name": "Auth",
+      "item": [
+        {
+          "name": "Register User",
+          "request": {
+            "auth": { "type": "noauth" },
+            "method": "POST",
+            "header": [{ "key": "Accept", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"User Demo\",\n  \"email\": \"userbaru@flipplay.test\",\n  \"password\": \"password123\",\n  \"role\": \"user\"\n}",
+              "options": { "raw": { "language": "json" } }
+            },
+            "url": { "raw": "{{base_url}}/api/auth/register", "host": ["{{base_url}}"], "path": ["api","auth","register"] }
+          },
+          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": [
+            "pm.test('Status 201', function () { pm.response.to.have.status(201); });",
+            "pm.test('Role user', function () { pm.expect(pm.response.json().user.role).to.eql('user'); });"
+          ] } }]
+        },
+        {
+          "name": "Register Creator",
+          "request": {
+            "auth": { "type": "noauth" },
+            "method": "POST",
+            "header": [{ "key": "Accept", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Creator Demo\",\n  \"email\": \"creatorbaru@flipplay.test\",\n  \"password\": \"password123\",\n  \"role\": \"creator\"\n}",
+              "options": { "raw": { "language": "json" } }
+            },
+            "url": { "raw": "{{base_url}}/api/auth/register", "host": ["{{base_url}}"], "path": ["api","auth","register"] }
+          },
+          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": [
+            "pm.test('Status 201', function () { pm.response.to.have.status(201); });",
+            "pm.test('Role creator', function () { pm.expect(pm.response.json().user.role).to.eql('creator'); });"
+          ] } }]
+        },
+        {
+          "name": "Login User",
+          "request": {
+            "auth": { "type": "noauth" },
+            "method": "POST",
+            "header": [{ "key": "Accept", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"user@flipplay.test\",\n  \"password\": \"password123\"\n}",
+              "options": { "raw": { "language": "json" } }
+            },
+            "url": { "raw": "{{base_url}}/api/auth/login", "host": ["{{base_url}}"], "path": ["api","auth","login"] }
+          },
+          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": [
+            "pm.test('Status 200', function () { pm.response.to.have.status(200); });",
+            "var json = pm.response.json();",
+            "pm.test('Token ada', function () { pm.expect(json.token).to.be.a('string').and.not.empty; });",
+            "pm.environment.set('token', json.token);",
+            "pm.environment.set('user_token', json.token);",
+            "pm.test('Token tersimpan ke environment', function () { pm.expect(pm.environment.get('token')).to.eql(json.token); });"
+          ] } }]
+        },
+        {
+          "name": "Login Creator",
+          "request": {
+            "auth": { "type": "noauth" },
+            "method": "POST",
+            "header": [{ "key": "Accept", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"creator@flipplay.test\",\n  \"password\": \"password123\"\n}",
+              "options": { "raw": { "language": "json" } }
+            },
+            "url": { "raw": "{{base_url}}/api/auth/login", "host": ["{{base_url}}"], "path": ["api","auth","login"] }
+          },
+          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": [
+            "pm.test('Status 200', function () { pm.response.to.have.status(200); });",
+            "var json = pm.response.json();",
+            "pm.test('Token ada', function () { pm.expect(json.token).to.be.a('string').and.not.empty; });",
+            "pm.environment.set('token', json.token);",
+            "pm.environment.set('creator_token', json.token);",
+            "pm.test('Role creator', function () { pm.expect(json.user.role).to.eql('creator'); });"
+          ] } }]
+        },
+        {
+          "name": "Me",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Accept", "value": "application/json" }],
+            "url": { "raw": "{{base_url}}/api/auth/me", "host": ["{{base_url}}"], "path": ["api","auth","me"] }
+          },
+          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": [
+            "pm.test('Status 200', function () { pm.response.to.have.status(200); });",
+            "pm.test('Ada user', function () { pm.expect(pm.response.json().user.email).to.be.a('string'); });"
+          ] } }]
+        },
+        {
+          "name": "Me (alias /api/me)",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Accept", "value": "application/json" }],
+            "url": { "raw": "{{base_url}}/api/me", "host": ["{{base_url}}"], "path": ["api","me"] }
+          },
+          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": [
+            "pm.test('Status 200', function () { pm.response.to.have.status(200); });",
+            "pm.test('Ada user', function () { pm.expect(pm.response.json().user.id).to.be.ok; });"
+          ] } }]
+        },
+        {
+          "name": "Logout",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Accept", "value": "application/json" }],
+            "url": { "raw": "{{base_url}}/api/auth/logout", "host": ["{{base_url}}"], "path": ["api","auth","logout"] }
+          },
+          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": [
+            "pm.test('Status 200', function () { pm.response.to.have.status(200); });",
+            "pm.test('Pesan logout', function () { pm.expect(pm.response.json().message).to.eql('Logout berhasil.'); });"
+          ] } }]
+        }
+      ]
+    },
+    {
+      "name": "Public Route",
+      "item": [
+        {
+          "name": "GET List Konten (tanpa token)",
+          "request": {
+            "auth": { "type": "noauth" },
+            "method": "GET",
+            "header": [{ "key": "Accept", "value": "application/json" }],
+            "url": { "raw": "{{base_url}}/api/media", "host": ["{{base_url}}"], "path": ["api","media"] }
+          },
+          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": [
+            "pm.test('Status 200', function () { pm.response.to.have.status(200); });",
+            "pm.test('Ada data array', function () { pm.expect(pm.response.json().data).to.be.an('array'); });"
+          ] } }]
+        },
+        {
+          "name": "GET Detail Konten (tanpa token)",
+          "request": {
+            "auth": { "type": "noauth" },
+            "method": "GET",
+            "header": [{ "key": "Accept", "value": "application/json" }],
+            "url": { "raw": "{{base_url}}/api/media/1", "host": ["{{base_url}}"], "path": ["api","media","1"] }
+          },
+          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": [
+            "pm.test('Status 200', function () { pm.response.to.have.status(200); });",
+            "pm.test('Ada id', function () { pm.expect(pm.response.json().data.id).to.eql(1); });"
+          ] } }]
+        }
+      ]
+    },
+    {
+      "name": "Protected Endpoint",
+      "item": [
+        {
+          "name": "GET /api/auth/me tanpa token (401)",
+          "request": {
+            "auth": { "type": "noauth" },
+            "method": "GET",
+            "header": [{ "key": "Accept", "value": "application/json" }],
+            "url": { "raw": "{{base_url}}/api/auth/me", "host": ["{{base_url}}"], "path": ["api","auth","me"] }
+          },
+          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": [
+            "pm.test('Status 401', function () { pm.response.to.have.status(401); });",
+            "pm.test('Pesan unauthenticated', function () { pm.expect(pm.response.json().message).to.eql('Unauthenticated.'); });"
+          ] } }]
+        }
+      ]
+    },
+    {
+      "name": "Role-Based Access",
+      "item": [
+        {
+          "name": "User akses Creator Studio (403)",
+          "request": {
+            "method": "GET",
+            "header": [
+              { "key": "Accept", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{user_token}}" }
+            ],
+            "url": { "raw": "{{base_url}}/api/creator-studio/contents", "host": ["{{base_url}}"], "path": ["api","creator-studio","contents"] }
+          },
+          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": [
+            "pm.test('Status 403', function () { pm.response.to.have.status(403); });",
+            "pm.test('Pesan forbidden', function () { pm.expect(pm.response.json().message).to.include('Forbidden'); });"
+          ] } }]
+        }
+      ]
+    },
+    {
+      "name": "Creator Studio",
+      "item": [
+        {
+          "name": "List Konten Creator",
+          "request": {
+            "method": "GET",
+            "header": [
+              { "key": "Accept", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{creator_token}}" }
+            ],
+            "url": { "raw": "{{base_url}}/api/creator-studio/contents", "host": ["{{base_url}}"], "path": ["api","creator-studio","contents"] }
+          },
+          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": [
+            "pm.test('Status 200', function () { pm.response.to.have.status(200); });",
+            "pm.test('Ada data', function () { pm.expect(pm.response.json().data).to.be.an('array'); });"
+          ] } }]
+        },
+        {
+          "name": "Create Konten (form-data + file)",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Accept", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{creator_token}}" }
+            ],
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                { "key": "judul", "value": "Konten Creator Demo", "type": "text" },
+                { "key": "jenis", "value": "Anime", "type": "text" },
+                { "key": "genre", "value": "Action", "type": "text" },
+                { "key": "deskripsi", "value": "Dibuat dari Creator Studio", "type": "text" },
+                { "key": "is_available", "value": "1", "type": "text" },
+                { "key": "thumbnail", "type": "file", "src": [] }
+              ]
+            },
+            "url": { "raw": "{{base_url}}/api/creator-studio/contents", "host": ["{{base_url}}"], "path": ["api","creator-studio","contents"] }
+          },
+          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": [
+            "pm.test('Status 201', function () { pm.response.to.have.status(201); });",
+            "var json = pm.response.json();",
+            "pm.environment.set('content_id', json.data.id);",
+            "pm.test('creator_id terisi', function () { pm.expect(json.data.creator_id).to.be.ok; });"
+          ] } }]
+        },
+        {
+          "name": "Show Konten",
+          "request": {
+            "method": "GET",
+            "header": [
+              { "key": "Accept", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{creator_token}}" }
+            ],
+            "url": { "raw": "{{base_url}}/api/creator-studio/contents/{{content_id}}", "host": ["{{base_url}}"], "path": ["api","creator-studio","contents","{{content_id}}"] }
+          },
+          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": [
+            "pm.test('Status 200', function () { pm.response.to.have.status(200); });",
+            "pm.test('ID sesuai', function () { pm.expect(pm.response.json().data.id).to.eql(Number(pm.environment.get('content_id'))); });"
+          ] } }]
+        },
+        {
+          "name": "Update Konten (POST + _method=PUT)",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Accept", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{creator_token}}" }
+            ],
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                { "key": "_method", "value": "PUT", "type": "text" },
+                { "key": "judul", "value": "Konten Creator Demo (Updated)", "type": "text" },
+                { "key": "genre", "value": "Action, Drama", "type": "text" },
+                { "key": "thumbnail", "type": "file", "src": [] }
+              ]
+            },
+            "url": { "raw": "{{base_url}}/api/creator-studio/contents/{{content_id}}", "host": ["{{base_url}}"], "path": ["api","creator-studio","contents","{{content_id}}"] }
+          },
+          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": [
+            "pm.test('Status 200', function () { pm.response.to.have.status(200); });",
+            "pm.test('Judul terupdate', function () { pm.expect(pm.response.json().data.judul).to.include('Updated'); });"
+          ] } }]
+        },
+        {
+          "name": "Delete Konten",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              { "key": "Accept", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{creator_token}}" }
+            ],
+            "url": { "raw": "{{base_url}}/api/creator-studio/contents/{{content_id}}", "host": ["{{base_url}}"], "path": ["api","creator-studio","contents","{{content_id}}"] }
+          },
+          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": [
+            "pm.test('Status 204', function () { pm.response.to.have.status(204); });"
+          ] } }]
+        }
+      ]
+    },
+    {
+      "name": "File Upload",
+      "item": [
+        {
+          "name": "Upload valid (201)",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Accept", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{creator_token}}" }
+            ],
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                { "key": "judul", "value": "Upload Valid Demo", "type": "text" },
+                { "key": "jenis", "value": "Anime", "type": "text" },
+                { "key": "genre", "value": "Fantasy", "type": "text" },
+                { "key": "thumbnail", "type": "file", "src": [] }
+              ]
+            },
+            "url": { "raw": "{{base_url}}/api/creator-studio/contents", "host": ["{{base_url}}"], "path": ["api","creator-studio","contents"] }
+          },
+          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": [
+            "pm.test('Status 201', function () { pm.response.to.have.status(201); });",
+            "pm.test('thumbnail_url ada', function () { pm.expect(pm.response.json().data.thumbnail_url).to.be.a('string'); });"
+          ] } }]
+        },
+        {
+          "name": "File bukan gambar (422)",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Accept", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{creator_token}}" }
+            ],
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                { "key": "judul", "value": "Upload Invalid Type", "type": "text" },
+                { "key": "jenis", "value": "Anime", "type": "text" },
+                { "key": "genre", "value": "Fantasy", "type": "text" },
+                { "key": "thumbnail", "type": "file", "src": [] }
+              ]
+            },
+            "url": { "raw": "{{base_url}}/api/creator-studio/contents", "host": ["{{base_url}}"], "path": ["api","creator-studio","contents"] }
+          },
+          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": [
+            "pm.test('Status 422', function () { pm.response.to.have.status(422); });",
+            "pm.test('Error thumbnail', function () { pm.expect(pm.response.json().errors.thumbnail).to.be.an('array'); });"
+          ] } }]
+        },
+        {
+          "name": "File > 2MB (422)",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Accept", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{creator_token}}" }
+            ],
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                { "key": "judul", "value": "Upload Too Large", "type": "text" },
+                { "key": "jenis", "value": "Anime", "type": "text" },
+                { "key": "genre", "value": "Fantasy", "type": "text" },
+                { "key": "thumbnail", "type": "file", "src": [] }
+              ]
+            },
+            "url": { "raw": "{{base_url}}/api/creator-studio/contents", "host": ["{{base_url}}"], "path": ["api","creator-studio","contents"] }
+          },
+          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": [
+            "pm.test('Status 422', function () { pm.response.to.have.status(422); });",
+            "pm.test('Error thumbnail', function () { pm.expect(pm.response.json().errors.thumbnail).to.be.an('array'); });"
+          ] } }]
+        }
+      ]
+    }
+  ]
+}
