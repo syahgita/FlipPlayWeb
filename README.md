@@ -1,6 +1,36 @@
 # FlipPlay — Full-Stack Web App & REST API (Modul 1–6)
 
-FlipPlay adalah platform hiburan digital berbasis web untuk katalog streaming dan bacaan digital (**Anime**, **Drama**, **Manga**, dan **Light Novel**). Proyek ini mengintegrasikan REST API Laravel (autentikasi JWT, role-based access `user` & `creator`, Creator Studio CRUD, upload thumbnail, CORS) dengan frontend JavaScript murni berbasis `fetch` dan Vite.
+FlipPlay adalah platform hiburan digital berbasis web untuk katalog streaming dan bacaan digital (**Anime**, **Drama**, **Manga**, dan **Light Novel**). Proyek ini menggabungkan landing page responsif, The Vibe Grid, REST API Laravel (autentikasi JWT, role-based access `user` & `creator`, Creator Studio CRUD, upload thumbnail, CORS), serta integrasi frontend JavaScript murni berbasis `fetch` dan Vite.
+
+---
+
+## Daftar Fitur yang Telah Diimplementasikan & Cara Penggunaan
+
+1. **Landing Page & The Vibe Grid (`/`)**
+   - **Deskripsi:** Halaman utama berisi Hero, Tentang FlipPlay (`#about`), Pilihan Konten (`#konten`), The Vibe Grid (`#vibe-grid`), Kenapa FlipPlay (`#fitur`), dan Form Kontak (`#contact`).
+   - **Cara menggunakan:** Buka `http://127.0.0.1:8000/`. Ketik judul pada kolom pencarian atau pilih filter **Jenis** / **Status**, serta klik tombol Aura (**Semua**, **High Energy**, **Melancholy**, **Binge Mode**) untuk menyaring konten secara real-time dari `GET /api/media`.
+
+2. **Autentikasi JWT (`/register`, `/login`, `/api/me`, Logout)**
+   - **Deskripsi:** Registrasi akun baru (`user` atau `creator`), login untuk memperoleh JWT token, pengecekan profil aktif, penanganan sesi kedaluwarsa (`401`), dan logout dengan token blacklist.
+   - **Cara menggunakan:**
+     - Buka `/register` untuk membuat akun baru dan memilih role.
+     - Buka `/login` untuk masuk menggunakan email & password; token (`token`) dan role (`userRole`) tersimpan otomatis di `localStorage`.
+     - Klik tombol **Logout** di navbar untuk menonaktifkan token di server (`POST /api/auth/logout`) dan menghapus sesi lokal.
+
+3. **Koleksi Pribadi (`/collection`)**
+   - **Deskripsi:** Pengguna yang sudah login (`user` maupun `creator`) dapat menyimpan media yang berstatus *Tersedia* ke koleksi pribadinya dan menghapusnya kembali.
+   - **Cara menggunakan:** Pada halaman katalog (`/`), klik **`+ Tambah ke Koleksi`** di kartu media. Buka menu **Koleksi Saya** (`/collection`) untuk melihat profil aktif (`/api/me`) dan daftar koleksi Anda.
+
+4. **Role-Based Access & Creator Studio (`/creator-studio`)**
+   - **Deskripsi:** Fitur CRUD konten khusus untuk akun dengan role `creator`, terisolasi per pemilik konten (`creator_id`).
+   - **Cara menggunakan:**
+     - Login sebagai `creator` → menu **Creator Studio** muncul di navbar.
+     - Tambah konten baru melalui formulir, lihat daftar **Konten Saya** (dengan pagination), klik **Edit** untuk memperbarui konten, atau klik **Hapus** untuk menghapusnya.
+     - Jika halaman `/creator-studio` dibuka tanpa login (`401`) atau oleh role `user` (`403`), route guard akan menampilkan pesan penolakan dan mengalihkan ke `/login`.
+
+5. **Upload File Cover/Thumbnail & URL Publik**
+   - **Deskripsi:** Mendukung unggah file gambar saat membuat maupun memperbarui konten menggunakan `FormData` (`POST` + `_method=PATCH` saat update), dengan validasi tipe (`jpg, jpeg, png, webp`) dan ukuran maksimal `2 MB`.
+   - **Cara menggunakan:** Di form Creator Studio, pilih gambar pada input **Cover / Thumbnail** lalu simpan. Gambar langsung tampil lewat `thumbnail_url` publik (`http://127.0.0.1:8000/storage/thumbnails/...`) dan dapat dibuka melalui tautan **Buka Gambar Publik ↗** di Creator Studio maupun halaman utama.
 
 ---
 
